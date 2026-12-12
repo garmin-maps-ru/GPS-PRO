@@ -9,10 +9,9 @@
       --bg: #f3f4f6;
       --card: #ffffff;
       --primary: #0284c7;
-      --primary-dark: #0369a1;
       --accent: #16a34a;
       --text: #111827;
-      --muted: #4b5563;
+      --muted: #6b7280;
       --border: #e5e7eb;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -20,27 +19,25 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
       padding-bottom: 40px;
     }
-    .container { max-width: 980px; margin: 0 auto; padding: 0 14px; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 14px; }
     header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      background: #0f172a;
       color: #fff;
-      padding: 22px 14px;
-      margin-bottom: 18px;
-      border-bottom: 3px solid var(--primary);
-    }
-    header h1 { font-size: 21px; margin-bottom: 8px; line-height: 1.3; }
-    header p { font-size: 13.5px; color: #cbd5e1; max-width: 800px; }
-    .notice-banner {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e3a8a;
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 13px;
+      padding: 20px 14px;
       margin-bottom: 16px;
+    }
+    header h1 { font-size: 21px; margin-bottom: 8px; }
+    header p { font-size: 13px; color: #cbd5e1; margin-bottom: 10px; }
+    .notice-banner {
+      background: rgba(2, 132, 199, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #e0f2fe;
     }
     .tabs {
       display: flex;
@@ -67,20 +64,11 @@
       color: #fff;
       border-color: var(--primary);
     }
-    .search-box {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-      margin-bottom: 18px;
-      background: var(--card);
-    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 14px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
     .card {
       background: var(--card);
@@ -90,53 +78,39 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-    .card.featured { border: 2px solid var(--primary); }
-    .card-top-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
     }
     .tag {
+      display: inline-block;
       font-size: 11px;
       font-weight: 700;
-      color: var(--primary-dark);
+      color: var(--primary);
       background: #e0f2fe;
       padding: 3px 8px;
-      border-radius: 5px;
-    }
-    .tag-hit {
-      font-size: 11px;
-      font-weight: 700;
-      color: #15803d;
-      background: #dcfce7;
-      padding: 3px 8px;
-      border-radius: 5px;
+      border-radius: 4px;
+      margin-bottom: 8px;
     }
     .card h3 { font-size: 16px; margin-bottom: 8px; }
     .layers-list {
+      padding-left: 16px;
       font-size: 13px;
       color: #374151;
-      padding-left: 16px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .layers-list li { margin-bottom: 4px; }
     .devices {
       font-size: 12px;
       background: #f8fafc;
-      padding: 8px 10px;
+      padding: 7px 9px;
       border-radius: 6px;
       margin-bottom: 12px;
       color: #334155;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border);
     }
     .price-block {
-      background: #f9fafb;
-      border: 1px solid var(--border);
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
       border-radius: 8px;
-      padding: 10px;
+      padding: 8px 10px;
       margin-bottom: 12px;
       font-size: 13px;
     }
@@ -144,67 +118,62 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .price-row:last-child { margin-bottom: 0; }
-    .price-val { font-weight: 800; font-size: 15px; color: #111827; text-align: right; }
-    .price-note {
-      font-size: 12px;
-      color: #4b5563;
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed #d1d5db;
-    }
+    .price-val { font-weight: 800; font-size: 15px; color: #15803d; }
     .btn {
       width: 100%;
       background: var(--accent);
       color: #fff;
       border: none;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 8px;
       font-weight: 600;
       font-size: 14px;
       cursor: pointer;
     }
     .btn:hover { background: #15803d; }
-
-    /* Блок фото и видео примеров */
-    .media-section {
+    .section-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 20px;
+      padding: 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
     }
-    .media-section h2 { font-size: 18px; margin-bottom: 6px; }
-    .media-section p.sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .section-box h2 { font-size: 17px; margin-bottom: 10px; }
+    .section-box ul { padding-left: 18px; color: #374151; }
+    .section-box li { margin-bottom: 5px; }
     .media-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
     }
-    .media-card {
+    .media-item {
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       overflow: hidden;
       background: #f9fafb;
-      display: flex;
-      flex-direction: column;
     }
-    .media-card img {
+    .media-item img {
       width: 100%;
-      height: 190px;
+      height: 180px;
       object-fit: cover;
-      cursor: zoom-in;
       display: block;
-      background: #e5e7eb;
+      cursor: zoom-in;
+    }
+    .media-caption {
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #4b5563;
     }
     .video-wrap {
       position: relative;
       padding-bottom: 56.25%;
       height: 0;
-      background: #0f172a;
+      overflow: hidden;
     }
     .video-wrap iframe {
       position: absolute;
@@ -212,31 +181,11 @@
       width: 100%; height: 100%;
       border: 0;
     }
-    .media-caption {
-      padding: 10px 12px;
-      font-size: 13px;
-      color: #1f2937;
-    }
-    .media-caption strong { display: block; margin-bottom: 2px; }
-
-    .info-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      font-size: 13.5px;
-      margin-bottom: 16px;
-    }
-    .info-box h2 { font-size: 16px; margin-bottom: 8px; }
-    .info-box ul { padding-left: 18px; color: #374151; }
-    .info-box li { margin-bottom: 5px; }
-
-    /* Модальные окна */
     .modal-bg {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.65);
+      background: rgba(0,0,0,0.6);
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -258,21 +207,29 @@
       border: none;
       font-size: 24px;
       cursor: pointer;
+      color: #6b7280;
     }
     .modal h3 { font-size: 17px; margin-bottom: 10px; padding-right: 24px; }
-    .option-group { margin-bottom: 10px; font-size: 13px; }
-    .option-group label {
-      display: block;
-      padding: 8px 10px;
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      margin-bottom: 6px;
+      font-size: 13px;
       cursor: pointer;
+      background: #f8fafc;
     }
-    .option-group input { margin-right: 6px; }
     .order-text {
       width: 100%;
-      height: 105px;
+      height: 92px;
       padding: 10px;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -282,6 +239,16 @@
       resize: none;
     }
     .action-btns { display: flex; flex-direction: column; gap: 8px; }
+    .btn-copy {
+      background: #111827;
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
     .btn-tg {
       display: block;
       text-align: center;
@@ -293,22 +260,31 @@
       font-weight: 600;
       font-size: 14px;
     }
-    .btn-copy {
-      background: #111827;
+    .btn-wa {
+      display: block;
+      text-align: center;
+      background: #25D366;
       color: #fff;
-      border: none;
+      text-decoration: none;
       padding: 11px;
       border-radius: 8px;
       font-weight: 600;
       font-size: 14px;
-      cursor: pointer;
     }
-    /* Просмотр фото во весь экран */
-    .lightbox-img {
-      max-width: 95vw;
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .lightbox img {
+      max-width: 100%;
       max-height: 90vh;
       border-radius: 8px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     }
   </style>
 </head>
@@ -318,14 +294,13 @@
     <div class="container">
       <h1>Многослойные карты для навигаторов и часов Garmin</h1>
       <p>Индивидуальная сборка под ваш регион и прибор: детальная топография, спутниковые снимки, квартальная сетка, охотугодья и высоты. Актуальное обновление на момент покупки.</p>
+      <div class="notice-banner">
+        <strong>Гибкая комплектация слоёв:</strong> состав слоёв обсуждается индивидуально при заказе. Чем меньше слоёв — тем ниже стоимость. Доступна удалённая установка по ссылке из облака (с моей помощью) или отправка готовой картой памяти microSD 32 ГБ Авито Доставкой.
+      </div>
     </div>
   </header>
 
   <div class="container">
-    <div class="notice-banner">
-      <strong>Гибкая комплектация слоёв:</strong> состав слоёв обсуждается индивидуально при заказе. Чем меньше слоёв — тем ниже стоимость. Доступна удалённая установка по ссылке из облака (с моей помощью) или отправка готовой картой памяти microSD 32 ГБ Авито Доставкой.
-    </div>
-
     <div class="tabs">
       <button class="tab-btn active" data-cat="all">Все карты и сборки</button>
       <button class="tab-btn" data-cat="topo">Топо 2005–2010 (от 700 ₽)</button>
@@ -336,201 +311,167 @@
       <button class="tab-btn" data-cat="active">Активный отдых</button>
     </div>
 
-    <input type="text" id="search" class="search-box" placeholder="Поиск по слоям, назначению или модели Garmin..." />
-
     <div id="grid" class="grid"></div>
 
-    <!-- БЛОК ПРИМЕРОВ ФОТО И ВИДЕО -->
-    <section class="media-section">
+    <div id="examplesSection" class="section-box" style="display:none;">
       <h2>Примеры отображения карт на экране Garmin</h2>
-      <p class="sub">Нажмите на фото, чтобы увеличить и рассмотреть детализацию просек, кварталов и спутниковых снимков.</p>
+      <p style="color:#6b7280; margin-bottom:8px;">Нажмите на фото, чтобы увеличить и рассмотреть детализацию просек, кварталов и спутниковых снимков.</p>
       <div id="mediaGrid" class="media-grid"></div>
-    </section>
+    </div>
 
-    <div class="info-box">
+    <div class="section-box">
       <h2>Варианты получения и установки:</h2>
       <ul>
-        <li><strong>Удалённая установка (ссылка на облако):</strong> после оплаты отправляю ссылку на скачивание готовой сборки и помогаю с установкой на вашу флешку или в память прибора.</li>
+        <li><strong>Удалённая установка (ссылка на облако):</strong> после оплаты отправляю ссылку на скачивание готовой сборки и помогаю с установкой на вашу карту памяти или в память прибора.</li>
         <li><strong>На моей карте памяти microSD 32 ГБ (Авито Доставка):</strong> записываю и проверяю многослойную карту на надёжную карту памяти 32 ГБ и отправляю Авито Доставкой — остаётся только вставить в прибор.</li>
         <li><strong>Актуальность:</strong> все сборки комплектуются свежими слоями на время покупки и могут быть дополнены нужными вам слоями под задачу.</li>
       </ul>
     </div>
   </div>
 
-  <!-- МОДАЛКА ЗАКАЗА -->
   <div id="modalBg" class="modal-bg">
     <div class="modal">
       <button class="close-btn" onclick="closeModal()">×</button>
       <h3 id="mTitle">Выбор сборки</h3>
-
-      <div class="option-group" id="deliveryOptions">
-        <label>
-          <input type="radio" name="deliv" value="remote" checked onchange="updateOrderMessage()">
-          <span id="optRemoteLabel">Удалённая установка на вашу флешку</span>
+      <div id="deliveryOptions" class="radio-group">
+        <label class="radio-label">
+          <input type="radio" name="delType" value="remote" checked onchange="updateOrderMsg()" />
+          <span id="optRemoteLabel">Удалённая установка на вашу карту памяти</span>
         </label>
-        <label id="sdOptionWrap">
-          <input type="radio" name="deliv" value="sd" onchange="updateOrderMessage()">
-          <span id="optSdLabel">С моей кккккй памяти 32 ГБ (Авито Доставка)</span>
+        <label class="radio-label" id="optSdWrap">
+          <input type="radio" name="delType" value="sd" onchange="updateOrderMsg()" />
+          <span id="optSdLabel">С моей картой памяти 32 ГБ (Авито Доставка)</span>
         </label>
       </div>
-
-      <p style="font-size: 12.5px; color: #4b5563;">Скопируйте текст заказа для чата Авито или отправьте сразу в Telegram:</p>
+      <p style="font-size: 12.5px; color: #4b5563;">Скопируйте текст заказа для чата Авито или отправьте сразу в Telegram / WhatsApp:</p>
       <textarea id="orderText" class="order-text" readonly></textarea>
-
       <div class="action-btns">
         <button class="btn-copy" onclick="copyOrder()">Скопировать текст для чата Авито</button>
-        <a id="tgLink" class="btn-tg" href="#" target="_blank">Написать в Telegram</a>
+        <a id="tgLink" class="btn-tg" href="#">Написать в Telegram (@MamayGubastuy)</a>
+        <a id="waLink" class="btn-wa" href="#" target="_blank">Написать в WhatsApp (+7 989 592-28-29)</a>
       </div>
     </div>
   </div>
 
-  <!-- МОДАЛКА УВЕЛИЧЕНИЯ ФОТО -->
-  <div id="lightboxBg" class="modal-bg" onclick="this.style.display='none'">
-    <img id="lightboxImg" class="lightbox-img" src="" alt="Пример карты" />
+  <div id="lightbox" class="lightbox" onclick="this.style.display='none'">
+    <img id="lightboxImg" src="" alt="Увеличенный пример карты" />
   </div>
 
   <script>
-    // 1. ВПИШИТЕ СВОЙ НИК В TELEGRAM (без символа @)
-    const MY_TELEGRAM = "@MamayGubastuy";
+    const MY_TELEGRAM = "MamayGubastuy";
+    const MY_WHATSAPP = "79895922829";
 
-    // 2. КАТАЛОГ КАРТ И ЦЕН
     const MAPS = [
       {
-        cat: "topo",
-        catLabel: "Базовая топография",
-        hit: "Хит по цене • 700 ₽",
-        featured: false,
-        title: "Топографическая карта 2005–2010 гг. (субъект РФ)",
-        layers: [
-          "Наиболее детальная на сегодня топографическая карта 2005–2010 гг. для лесных массивов и гор",
-          "Лесные дороги, просеки, тропы, урочища, броды, родники и рельеф",
-          "Работает на навигаторах и часах Garmin без перепрошивки"
-        ],
-        devices: "Все навигаторы и часы Garmin с поддержкой карт (GPSMAP, eTrex, Montana, Alpha, Fenix, Epix и другие)",
-        priceRemote: "700 ₽",
-        priceSd: "1 700 ₽ (с моей картой памяти 32 ГБ)",
-        priceNote: ""
-      },
-      {
-        cat: "topo",
-        catLabel: "Топо + Высоты + Вектор",
-        hit: "Субъект РФ • 1 300 ₽",
-        featured: false,
-        title: "Топо 2005–2010 гг. + слои высот и векторной карты (субъект РФ)",
-        layers: [
-          "Детальная топографическая карта 2005–2010 гг. для лесных и горных массивов",
-          "Наложение слоя высот (изогипсы / рельеф)",
-          "Наложение векторной карты за этот период (адресный поиск и маршрутизация)"
-        ],
-        devices: "GPSMAP 62–H1, eTrex 20/30/22x/32x, Montana, Oregon, Alpha, часы Fenix / Epix и другие",
-        priceRemote: "1 300 ₽",
-        priceSd: "2 300 ₽ (с моей картой памяти 32 ГБ)",
-        priceNote: ""
-      },
-      {
         cat: "hunting",
-        catLabel: "Охота • Лес • Максимум деталей",
-        hit: "Основная сборка • 6 слоёв",
-        featured: true,
-        title: "Многослойная сборка «6 слоёв» (Топо + Спутник + Охотугодья + Кварталы + Высоты + Вектор)",
+        catLabel: "Охота и лес • Максимум 6 слоёв",
+        title: "Максимальная сборка 6 слоёв (Топо + Кварталы + Спутник + Охотугодья + Вектор + Высоты)",
         layers: [
           "Топо 2005–2010 гг. (наиболее детальная для леса) с наложением квартальной сетки и номерами кварталов",
-          "При смене масштаба ниже 200 м переходит в спутниковые снимки (Google, Yandex, ESRI, Maxar)",
-          "Поверх спутниковых снимков добавляются слои охотугодий",
-          "Векторный слой топографической карты, квартальной сетки и высот",
-          "Последнее обновление на время покупки, может комплектоваться другими слоями"
+          "При приближении масштаба ниже 200 метров — переход в спутниковые снимки (Google, Yandex, ESRI, Maxar)",
+          "Поверх спутника — слой охотугодий, векторный слой топокарты, квартальная сетка и высоты",
+          "Последнее обновление на время покупки, состав слоёв обсуждается индивидуально (меньше слоёв — ниже цена)"
         ],
-        devices: "Alpha 50/100/200/300, Astro 320/430, GPSMAP 62–67/276Cx, Montana, eTrex, Oregon и другие",
+        devices: "Alpha 50/100/200/300, Astro 320/430, GPSMAP 62–67, Montana, eTrex, часы Fenix / Epix",
         priceRemote: "2 700 ₽",
-        priceSd: "3 700 ₽",
-        priceNote: ""
+        priceSd: "3 700 ₽ (с моей картой памяти 32 ГБ)"
       },
       {
         cat: "tourism",
-        catLabel: "Туризм • Лес и горы",
-        hit: "3–4 слоя",
-        featured: false,
-        title: "Многослойная сборка «3–4 слоя» (Топо + Спутник + Вектор + Высоты)",
+        catLabel: "Туризм • 3–4 слоя",
+        title: "Сборка 3–4 слоя для лесных и горных массивов (Топо + Спутник + Вектор + Высоты)",
         layers: [
-          "Топо 2005–2010 гг. (наиболее детальная для лесных и горных массивов)",
-          "При приближении масштаба ниже 200 м идут спутниковые снимки",
-          "Поверх спутников — векторный слой топографической карты и слой высот",
-          "Последнее обновление на время покупки (за меньшее число слоёв цена ниже)"
+          "Топо 2005–2010 гг. — наиболее детальная карта для лесных и горных массивов",
+          "При приближении масштаба ниже 200 метров включаются детальные спутниковые снимки",
+          "Поверх спутниковых снимков наложены векторный слой топографической карты и слой высот",
+          "Последнее обновление на время покупки, возможна корректировка набора слоёв под ваши задачи"
         ],
-        devices: "GPSMAP 62–67, eTrex 20/30/22x/32x, Montana, Oregon, часы Fenix / Epix и другие",
+        devices: "GPSMAP 62/64/65/66/67, Montana 600–750, eTrex 20/30/22x/32x, Oregon, часы Fenix / Epix",
         priceRemote: "1 700 ₽",
-        priceSd: "2 700 ₽",
-        priceNote: ""
+        priceSd: "2 700 ₽ (с моей картой памяти 32 ГБ)"
+      },
+      {
+        cat: "topo",
+        catLabel: "Топокарты 2005–2010 гг.",
+        title: "Топографическая карта 2005–2010 гг. (нужный субъект РФ)",
+        layers: [
+          "Наиболее детальная топографическая карта на сегодняшний день для лесных массивов и гор",
+          "Подробные просеки, лесные дороги, тропы, броды, рельеф и урочища",
+          "Удобная удалённая установка по ссылке на облако с моей помощью"
+        ],
+        devices: "Все туристические навигаторы Garmin и часы с поддержкой карт (Fenix, Epix, Forerunner)",
+        priceRemote: "700 ₽",
+        priceSd: ""
+      },
+      {
+        cat: "topo",
+        catLabel: "Топо 2005–2010 + Высоты + Вектор",
+        title: "Топокарта 2005–2010 гг. + слой высот + векторная карта (за субъект РФ)",
+        layers: [
+          "Детальная топография 2005–2010 гг. для леса и горных массивов",
+          "Наложение слоя высот (горизонтали рельефа) и векторной карты за этот же период",
+          "Отличная читаемость на любых масштабах, удалённая установка по ссылке"
+        ],
+        devices: "GPSMAP, Montana, Alpha, Astro, eTrex, Oregon, часы Fenix / Epix",
+        priceRemote: "1 300 ₽",
+        priceSd: ""
       },
       {
         cat: "watches",
-        catLabel: "Для часов Garmin",
-        hit: "Под экран часов",
-        featured: false,
-        title: "Многослойная сборка для часов Garmin (Топо + Спутник + Высоты)",
+        catLabel: "Для часов Garmin • От 500 до 2 700 ₽",
+        title: "Сборка карт для часов Garmin (Fenix / Epix / Forerunner / Tactix)",
         layers: [
-          "Контрастная топографическая основа с читаемыми тропами и дорогами для экрана часов",
-          "Спутниковые снимки на крупных масштабах (ниже 200 м)",
-          "Слой высот, рельефа и векторных объектов под память вашей модели часов"
+          "Стоимость от 500 до 2 700 ₽ — зависит от выбранной сборки",
+          "Просто топографическая карта всей РФ — 500 ₽",
+          "Максимальная сборка для охоты (6 слоёв за субъект РФ: топо, кварталы, спутник, охотугодья, высоты) — 2 700 ₽"
         ],
-        devices: "Fenix 5X/6 Pro/6X/7/7X/8, Epix, Enduro 2/3, Forerunner 945/955/965, Tactix и другие",
+        devices: "Fenix 5X/6 Pro/6X/7/7X/8, Epix, Enduro 2/3, Forerunner 945/955/965, Tactix",
         priceRemote: "от 500 до 2 700 ₽",
-        priceSd: "",
-        priceNote: "Зависит от сборки: просто топо всей РФ — 500 ₽, сборка для охоты (6 слоёв за субъект) — 2 700 ₽."
+        priceSd: ""
       },
       {
         cat: "fishing",
         catLabel: "Рыбалка и водоёмы",
-        hit: "Спутник + Топо + Глубины",
-        featured: false,
-        title: "Сборка для рыбалки: Топо + Спутник водоёмов + Глубины",
+        title: "Сборка для рыбалки: Глубины + Спутник + Топо",
         layers: [
-          "Детальные спутниковые снимки водоёмов, проток, стариц и береговой линии",
-          "Топографическая карта 2005–2010 гг. и векторный слой подъездов к воде",
-          "Добавление доступных слоёв глубин и рельефа дна под ваш водоём"
+          "Карты глубин водоёмов с изобатами, ямами, бровками и затопленными руслами",
+          "Переход на крупных масштабах в спутниковые снимки береговой линии и проток",
+          "Состав слоёв подбирается под нужные водоёмы и модель прибора"
         ],
-        devices: "GPSMAP, Montana, eTrex, эхолоты Garmin (ECHOMAP / GPSMAP), часы Fenix / Epix и другие",
-        priceRemote: "от 1 300 ₽",
-        priceSd: "от 2 300 ₽",
-        priceNote: ""
+        devices: "GPSMAP, Montana, eTrex, эхолоты Garmin (ECHOMAP / GPSMAP), часы Fenix / Epix",
+        priceRemote: "от 1 500 ₽",
+        priceSd: "от 2 500 ₽ (с моей картой памяти 32 ГБ)"
       },
       {
         cat: "active",
-        catLabel: "Активный отдых • Снегоход • Квадро",
-        hit: "Гибрид с космоснимками",
-        featured: false,
-        title: "Гибрид для техники: Спутник (Google/Yandex/Maxar) + Вектор + Просеки",
+        catLabel: "Активный отдых",
+        title: "Сборка для снегоходов, квадроциклов и экспедиций",
         layers: [
-          "Спутниковые снимки высокого разрешения (Google, Yandex, ESRI, Maxar) ниже 200 м",
-          "Топо 2005–2010 гг. на обзорных масштабах",
-          "Векторный слой дорог, ЛЭП, просек, квартальной сетки и высот поверх снимков"
+          "Детальная топография 2005–2010 гг. с просеками, ЛЭП и лесными дорогами",
+          "Спутниковые снимки высокого разрешения при приближении ниже 200 метров",
+          "Векторный слой и высоты для уверенного ориентирования на высокой скорости"
         ],
-        devices: "Montana 600–750, GPSMAP 276Cx, GPSMAP 64/65/66/67 и другие",
-        priceRemote: "1 700 – 2 700 ₽",
-        priceSd: "2 700 – 3 700 ₽",
-        priceNote: ""
+        devices: "Montana 600–750, GPSMAP 276Cx, GPSMAP 66/67, часы Garmin",
+        priceRemote: "от 1 700 ₽",
+        priceSd: "от 2 700 ₽ (с моей картой памяти 32 ГБ)"
       }
     ];
 
-    // 3. ПРИМЕРЫ ФОТО И ВИДЕО
     const EXAMPLES_MEDIA = [
       {
         type: "photo",
         src: "foto1.jpg",
-        title: "Топо 2005–2010 + квартальная сетка",
-        desc: "Отображение номеров кварталов, просек и лесных дорог на экране навигатора."
+        caption: "Пример 1: Топографическая карта с квартальной сеткой и номерами кварталов"
       },
       {
         type: "photo",
         src: "foto2.jpg",
-        title: "Переход в спутниковые снимки (< 200 м)",
-        desc: "Автоматическая подгрузка космоснимков с наложением вектора и высот."
+        caption: "Пример 2: Переход в спутниковые снимки ниже 200 м с векторным слоем и высотами"
       },
       {
         type: "video",
         embedUrl: "",
-        title: "Видеообзор работы многослойной карты",
-        desc: "Показываю вживую, как переключаются слои при изменении масштаба на Garmin."
+        caption: "Видеообзор работы многослойной карты на экране Garmin"
       }
     ];
 
@@ -538,21 +479,11 @@
     let currentItem = null;
 
     function render() {
-      const q = document.getElementById("search").value.toLowerCase().trim();
-      const filtered = MAPS.map((m, idx) => ({ ...m, idx })).filter(m => {
-        const okCat = activeCat === "all" || m.cat === activeCat;
-        const text = (m.title + " " + m.layers.join(" ") + " " + m.devices + " " + (m.priceNote || "")).toLowerCase();
-        const okQ = !q || text.includes(q);
-        return okCat && okQ;
-      });
-
+      const filtered = MAPS.map((m, idx) => ({ ...m, idx })).filter(m => activeCat === "all" || m.cat === activeCat);
       document.getElementById("grid").innerHTML = filtered.map(m => `
-        <div class="card ${m.featured ? 'featured' : ''}">
+        <div class="card">
           <div>
-            <div class="card-top-tags">
-              <span class="tag">${m.catLabel}</span>
-              <span class="tag-hit">${m.hit}</span>
-            </div>
+            <span class="tag">${m.catLabel}</span>
             <h3>${m.title}</h3>
             <ul class="layers-list">
               ${m.layers.map(l => `<li>${l}</li>`).join("")}
@@ -562,56 +493,57 @@
           <div>
             <div class="price-block">
               <div class="price-row">
-                <span>На вашу флешку / в часы:</span>
+                <span>На вашу карту памяти / в часы:</span>
                 <span class="price-val">${m.priceRemote}</span>
               </div>
               ${m.priceSd ? `
               <div class="price-row">
-                <span>С моей флешкой 32 ГБ (Авито):</span>
+                <span>С моей картой памяти 32 ГБ (Авито):</span>
                 <span class="price-val">${m.priceSd}</span>
-              </div>` : ''}
-              ${m.priceNote ? `<div class="price-note">${m.priceNote}</div>` : ''}
+              </div>` : ""}
             </div>
-            <button class="btn" onclick="selectMap(${m.idx})">Выбрать</button>
+            <button class="btn" onclick="openModal(${m.idx})">Выбрать</button>
           </div>
         </div>
       `).join("");
     }
 
     function renderMedia() {
-      const container = document.getElementById("mediaGrid");
-      container.innerHTML = EXAMPLES_MEDIA.map(item => {
-        if (item.type === "photo") {
-          return `
-            <div class="media-card">
-              <img src="${item.src}" alt="${item.title}" onclick="openLightbox('${item.src}')"
-                   onerror="this.style.display='none'">
-              <div class="media-caption">
-                <strong>${item.title}</strong>
-                <span>${item.desc}</span>
-              </div>
-            </div>
+      const grid = document.getElementById("mediaGrid");
+      const section = document.getElementById("examplesSection");
+      let hasItems = false;
+
+      EXAMPLES_MEDIA.forEach(item => {
+        if (item.type === "photo" && item.src) {
+          const div = document.createElement("div");
+          div.className = "media-item";
+          div.style.display = "none";
+          div.innerHTML = `
+            <img src="${item.src}" alt="${item.caption}"
+                 onload="this.parentElement.style.display='block'; document.getElementById('examplesSection').style.display='block';"
+                 onerror="this.parentElement.remove();"
+                 onclick="openLightbox('${item.src}')" />
+            <div class="media-caption">${item.caption}</div>
           `;
+          grid.appendChild(div);
         } else if (item.type === "video" && item.embedUrl) {
-          return `
-            <div class="media-card">
-              <div class="video-wrap">
-                <iframe src="${item.embedUrl}" allowfullscreen></iframe>
-              </div>
-              <div class="media-caption">
-                <strong>${item.title}</strong>
-                <span>${item.desc}</span>
-              </div>
-            </div>
+          hasItems = true;
+          const div = document.createElement("div");
+          div.className = "media-item";
+          div.innerHTML = `
+            <div class="video-wrap"><iframe src="${item.embedUrl}" allowfullscreen></iframe></div>
+            <div class="media-caption">${item.caption}</div>
           `;
+          grid.appendChild(div);
         }
-        return "";
-      }).join("");
+      });
+
+      if (hasItems) section.style.display = "block";
     }
 
     function openLightbox(src) {
       document.getElementById("lightboxImg").src = src;
-      document.getElementById("lightboxBg").style.display = "flex";
+      document.getElementById("lightbox").style.display = "flex";
     }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -623,36 +555,38 @@
       });
     });
 
-    document.getElementById("search").addEventListener("input", render);
-
-    function selectMap(index) {
-      currentItem = MAPS[index];
+    function openModal(idx) {
+      currentItem = MAPS[idx];
       document.getElementById("mTitle").textContent = currentItem.title;
-      document.getElementById("optRemoteLabel").textContent = `Удалённая установка на вашу карту памяти / в часы (${currentItem.priceRemote})`;
+      document.getElementById("optRemoteLabel").textContent = `Удалённая установка на вашу карту памяти — ${currentItem.priceRemote}`;
 
-      const sdWrap = document.getElementById("sdOptionWrap");
+      const sdWrap = document.getElementById("optSdWrap");
       if (currentItem.priceSd) {
-        sdWrap.style.display = "block";
-        document.getElementById("optSdLabel").textContent = `С моей картой памяти 32 ГБ — Авито Доставка (${currentItem.priceSd})`;
+        sdWrap.style.display = "flex";
+        document.getElementById("optSdLabel").textContent = `С моей картой памяти 32 ГБ (Авито Доставка) — ${currentItem.priceSd}`;
       } else {
         sdWrap.style.display = "none";
       }
 
-      document.querySelector('input[name="deliv"][value="remote"]').checked = true;
-      updateOrderMessage();
+      document.querySelector('input[name="delType"][value="remote"]').checked = true;
+      updateOrderMsg();
       document.getElementById("modalBg").style.display = "flex";
     }
 
-    function updateOrderMessage() {
+    function updateOrderMsg() {
       if (!currentItem) return;
-      const mode = document.querySelector('input[name="deliv"]:checked').value;
-      const optionText = mode === "remote"
-        ? `удалённая установка по ссылке (${currentItem.priceRemote})`
-        : `на вашей карте памяти 32 ГБ Авито Доставкой (${currentItem.priceSd})`;
+      const delType = document.querySelector('input[name="delType"]:checked').value;
+      const variantText = (delType === "sd" && currentItem.priceSd)
+        ? `на вашей карте памяти 32 ГБ Авито Доставкой (${currentItem.priceSd})`
+        : `удалённая установка на мою карту памяти / в прибор (${currentItem.priceRemote})`;
 
-      const msg = `Здравствуйте! Интересует карта для Garmin:\n«${currentItem.title}»\nВариант: ${optionText}.\nРегион и модель прибора: `;
+      const msg = `Здравствуйте! Интересует карта для Garmin:
+«${currentItem.title}»
+Вариант: ${variantText}.
+Регион и модель прибора: `;
       document.getElementById("orderText").value = msg;
-      document.getElementById("tgLink").href = `https://t.me/${MY_TELEGRAM}?text=${encodeURIComponent(msg)}`;
+      document.getElementById("tgLink").href = `tg://resolve?domain=${MY_TELEGRAM}&text=${encodeURIComponent(msg)}`;
+      document.getElementById("waLink").href = `https://wa.me/${MY_WHATSAPP}?text=${encodeURIComponent(msg)}`;
     }
 
     function closeModal() {
@@ -662,17 +596,12 @@
     function copyOrder() {
       const box = document.getElementById("orderText");
       box.select();
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(box.value).then(() => {
-          alert("Текст скопирован! Вставьте его в чат Авито.");
-        }).catch(() => {
-          document.execCommand("copy");
-          alert("Текст скопирован! Вставьте его в чат Авито.");
-        });
-      } else {
+      navigator.clipboard.writeText(box.value).then(() => {
+        alert("Текст заказа скопирован! Вставьте его в чат Авито.");
+      }).catch(() => {
         document.execCommand("copy");
-        alert("Текст скопирован! Вставьте его в чат Авито.");
-      }
+        alert("Текст заказа скопирован! Вставьте его в чат Авито.");
+      });
     }
 
     render();
