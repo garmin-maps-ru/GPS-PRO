@@ -580,22 +580,21 @@
       document.getElementById("modalBg").style.display = "flex";
     }
 
-    function updateOrderMsg() {
-      if (!currentItem) return;
-      const delType = document.querySelector('input[name="delType"]:checked').value;
-      const variantText = (delType === "sd" && currentItem.priceSd)
-        ? `на вашей карте памяти 32 ГБ Авито Доставкой (${currentItem.priceSd})`
-        : `удалённая установка на мою карту памяти / в прибор (${currentItem.priceRemote})`;
+        function updateOrderMsg() {
+      if (!selected) return;
+      const mode = document.querySelector('input[name="delType"]:checked').value;
+      const info = (mode === "sd" && selected.priceSd)
+        ? `на вашей карте памяти 32 ГБ Авито Доставкой (${selected.priceSd})`
+        : `удалённая установка на мою карту памяти / в прибор (${selected.priceRemote})`;
 
-      const msg = `Здравствуйте! Интересует карта для Garmin:
-«${currentItem.title}»
-Вариант: ${variantText}.
-Регион и модель прибора: `;
-      document.getElementById("orderText").value = msg;
-      document.getElementById("tgLink").href = `tg://resolve?domain=${MY_TELEGRAM}&text=${encodeURIComponent(msg)}`;
-                        document.getElementById("waLink").href = "https:" + S + S + "api." + "whatsapp.com" + S + "send?phone=" + waPhone + "&text=" + encodeURIComponent(txt);
+      const txt = `Здравствуйте! Интересует карта для Garmin:\n«${selected.title}»\nВариант: ${info}.\nРегион и модель прибора: `;
+      document.getElementById("orderText").value = txt;
 
-
+      const slash = String.fromCharCode(47);
+      const waHost = ["api", "whatsapp", "com"].join(".");
+      document.getElementById("tgLink").href = `tg://resolve?domain=${tgUser}&text=${encodeURIComponent(txt)}`;
+      document.getElementById("waLink").href = "https:" + slash + slash + waHost + slash + "send?phone=" + waPhone + "&text=" + encodeURIComponent(txt);
+    }
 
     }
 
