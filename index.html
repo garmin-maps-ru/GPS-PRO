@@ -215,8 +215,6 @@
       border-radius: 14px;
       padding: 20px;
       position: relative;
-      max-height: 92vh;
-      overflow-y: auto;
     }
     .close-btn {
       position: absolute;
@@ -267,17 +265,6 @@
       font-weight: 600;
       font-size: 14px;
       cursor: pointer;
-    }
-    .btn-avito {
-      display: none;
-      text-align: center;
-      background: #00aaff;
-      color: #fff;
-      text-decoration: none;
-      padding: 11px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 14px;
     }
     .btn-tg {
       display: block;
@@ -377,7 +364,6 @@
       <textarea id="orderText" class="order-text" readonly></textarea>
       <div class="action-btns">
         <button class="btn-copy" onclick="copyOrder()">Скопировать текст для чата Авито</button>
-        <a id="avitoLink" class="btn-avito" href="#" target="_blank">Открыть объявление на Авито ↗</a>
         <a id="tgLink" class="btn-tg" href="#">Написать в Telegram (@MamayGubastuy)</a>
         <a id="waLink" class="btn-wa" href="#" target="_blank">Написать в WhatsApp (+7 989 592-28-29)</a>
       </div>
@@ -387,87 +373,78 @@
   <div id="lightbox" class="lightbox" onclick="this.style.display='none'">
     <img id="lightboxImg" src="" alt="Увеличенный пример карты" />
   </div>
-  <script>
-            const S = String.fromCharCode(47);
-    const tgUser = "MamayGubastuy";
-    const waPhone = "79895922829";
-    const avitoBase = "https:" + S + S + "www.avito.ru" + S + "moskva" + S + "ohota_i_rybalka" + S;
-    const link6 = avitoBase + "karty_garmin6_sloev_raznyh_oblastey_8230417702";
-    const link4 = avitoBase + "karty_dlya_ustroystv_garmin_4_sloyakarta_pamyati_7622298670";
-    const rtId = "c976b3d5faa480c5b1913e9b3418333d" + S;
 
-    const items = [
+  <script>
+    const MY_TELEGRAM = "MamayGubastuy";
+    const MY_WHATSAPP = "79895922829";
+
+    const MAPS = [
       {
         cat: "hunting",
-        catLabel: "Охота и лес • 6 слоёв",
-        title: "Сборка 6 слоёв (Топо + Кварталы + Спутник + Охотугодья + Вектор + Высоты)",
-        videoEmbed: "https:" + S + S + "rutube.ru" + S + "play" + S + "embed" + S + rtId,
-        videoDirectUrl: "https:" + S + S + "rutube.ru" + S + "shorts" + S + rtId,
-        avito: link6,
-
-
+        catLabel: "Охота и лес • Максимум 6 слоёв",
+        title: "Максимальная сборка 6 слоёв (Топо + Кварталы + Спутник + Охотугодья + Вектор + Высоты)",
+        videoEmbed: "https://rutube.ru/play/embed/c976b3d5faa480c5b1913e9b3418333d/",
+        videoDirectUrl: "https://rutube.ru/shorts/c976b3d5faa480c5b1913e9b3418333d/",
         layers: [
-          "Топо 2005–2010 гг. с наложением квартальной сетки и номерами кварталов",
-          "Спутниковые снимки при масштабе ниже 200 метров",
-          "Охотугодья, векторная топокарта, кварталы и высоты поверх спутника",
-          "Свежее обновление, состав слоёв настраивается индивидуально"
+          "Топо 2005–2010 гг. (наиболее детальная для леса) с наложением квартальной сетки и номерами кварталов",
+          "При приближении масштаба ниже 200 метров — переход в спутниковые снимки (Google, Yandex, ESRI, Maxar)",
+          "Поверх спутника — слой охотугодий, векторный слой топокарты, квартальная сетка и высоты",
+          "Последнее обновление на время покупки, состав слоёв обсуждается индивидуально (меньше слоёв — ниже цена)"
         ],
-        devices: "Alpha, Astro, GPSMAP 62–67, Montana, eTrex, Fenix / Epix",
+        devices: "Alpha 50/100/200/300, Astro 320/430, GPSMAP 62–67, Montana, eTrex, часы Fenix / Epix",
         priceRemote: "2 700 ₽",
-        priceSd: "3 700 ₽ (с картой памяти 32 ГБ)"
+        priceSd: "3 700 ₽ (с моей картой памяти 32 ГБ)"
       },
       {
         cat: "tourism",
         catLabel: "Туризм • 3–4 слоя",
-        title: "Сборка 3–4 слоя (Топо + Спутник + Вектор + Высоты)",
-        avito: link4,
+        title: "Сборка 3–4 слоя для лесных и горных массивов (Топо + Спутник + Вектор + Высоты)",
         layers: [
-          "Детальная топокарта 2005–2010 гг. для леса и гор",
-          "Спутниковые снимки при приближении ниже 200 метров",
-          "Векторный топографический слой и высоты поверх спутника",
-          "Актуальное обновление на момент заказа"
+          "Топо 2005–2010 гг. — наиболее детальная карта для лесных и горных массивов",
+          "При приближении масштаба ниже 200 метров включаются детальные спутниковые снимки",
+          "Поверх спутниковых снимков наложены векторный слой топографической карты и слой высот",
+          "Последнее обновление на время покупки, возможна корректировка набора слоёв под ваши задачи"
         ],
-        devices: "GPSMAP 62–67, Montana, eTrex, Oregon, Fenix / Epix",
+        devices: "GPSMAP 62/64/65/66/67, Montana 600–750, eTrex 20/30/22x/32x, Oregon, часы Fenix / Epix",
         priceRemote: "1 700 ₽",
-        priceSd: "2 700 ₽ (с картой памяти 32 ГБ)"
+        priceSd: "2 700 ₽ (с моей картой памяти 32 ГБ)"
       },
       {
         cat: "topo",
         catLabel: "Топокарты 2005–2010 гг.",
-        title: "Топографическая карта 2005–2010 гг. (субъект РФ)",
+        title: "Топографическая карта 2005–2010 гг. (нужный субъект РФ)",
         layers: [
-          "Детальная топография для лесных массивов и гор",
-          "Просеки, лесные дороги, тропы, броды и рельеф",
-          "Удалённая установка по ссылке из облака"
+          "Наиболее детальная топографическая карта на сегодняшний день для лесных массивов и гор",
+          "Подробные просеки, лесные дороги, тропы, броды, рельеф и урочища",
+          "Удобная удалённая установка по ссылке на облако с моей помощью"
         ],
-        devices: "Все туристические навигаторы и часы Garmin",
+        devices: "Все туристические навигаторы Garmin и часы с поддержкой карт (Fenix, Epix, Forerunner)",
         priceRemote: "700 ₽",
         priceSd: ""
       },
       {
         cat: "topo",
-        catLabel: "Топо + Высоты + Вектор",
-        title: "Топокарта 2005–2010 гг. + высоты + вектор (субъект РФ)",
+        catLabel: "Топо 2005–2010 + Высоты + Вектор",
+        title: "Топокарта 2005–2010 гг. + слой высот + векторная карта (за субъект РФ)",
         layers: [
-          "Топография 2005–2010 гг. для леса и гор",
-          "Слой высот и векторная карта за тот же период",
-          "Удалённая установка по ссылке"
+          "Детальная топография 2005–2010 гг. для леса и горных массивов",
+          "Наложение слоя высот (горизонтали рельефа) и векторной карты за этот же период",
+          "Отличная читаемость на любых масштабах, удалённая установка по ссылке"
         ],
-        devices: "GPSMAP, Montana, Alpha, Astro, eTrex, Oregon, Fenix / Epix",
+        devices: "GPSMAP, Montana, Alpha, Astro, eTrex, Oregon, часы Fenix / Epix",
         priceRemote: "1 300 ₽",
         priceSd: ""
       },
       {
         cat: "watches",
-        catLabel: "Для часов Garmin • 500–2 700 ₽",
-        title: "Карты для часов Garmin (Fenix / Epix / Forerunner / Tactix)",
-        avito: link6,
+        catLabel: "Для часов Garmin • От 500 до 2 700 ₽",
+        title: "Сборка карт для часов Garmin (Fenix / Epix / Forerunner / Tactix)",
         layers: [
-          "Цена зависит от выбранного количества слоёв",
-          "Базовая топокарта всей РФ — 500 ₽",
-          "Полная сборка 6 слоёв за субъект РФ — 2 700 ₽"
+          "Стоимость от 500 до 2 700 ₽ — зависит от выбранной сборки",
+          "Просто топографическая карта всей РФ — 500 ₽",
+          "Максимальная сборка для охоты (6 слоёв за субъект РФ: топо, кварталы, спутник, охотугодья, высоты) — 2 700 ₽"
         ],
-        devices: "Fenix 5X/6/7/8, Epix, Enduro 2/3, Forerunner 945/955/965, Tactix",
+        devices: "Fenix 5X/6 Pro/6X/7/7X/8, Epix, Enduro 2/3, Forerunner 945/955/965, Tactix",
         priceRemote: "от 500 до 2 700 ₽",
         priceSd: ""
       },
@@ -476,41 +453,48 @@
         catLabel: "Рыбалка и водоёмы",
         title: "Сборка для рыбалки: Глубины + Спутник + Топо",
         layers: [
-          "Карты глубин водоёмов с изобатами, ямами и бровками",
-          "Спутниковые снимки береговой линии на крупных масштабах",
-          "Индивидуальный подбор слоёв под водоём и прибор"
+          "Карты глубин водоёмов с изобатами, ямами, бровками и затопленными руслами",
+          "Переход на крупных масштабах в спутниковые снимки береговой линии и проток",
+          "Состав слоёв подбирается под нужные водоёмы и модель прибора"
         ],
-        devices: "GPSMAP, Montana, eTrex, эхолоты ECHOMAP / GPSMAP, Fenix / Epix",
+        devices: "GPSMAP, Montana, eTrex, эхолоты Garmin (ECHOMAP / GPSMAP), часы Fenix / Epix",
         priceRemote: "от 1 500 ₽",
-        priceSd: "от 2 500 ₽ (с картой памяти 32 ГБ)"
+        priceSd: "от 2 500 ₽ (с моей картой памяти 32 ГБ)"
       },
       {
         cat: "active",
-        catLabel: "Активный отдых • 3–4 слоя",
-        title: "Сборка 3–4 слоя для снегоходов, квадроциклов и экспедиций",
-        avito: link4,
+        catLabel: "Активный отдых",
+        title: "Сборка для снегоходов, квадроциклов и экспедиций",
         layers: [
-          "Топография 2005–2010 гг. с просеками, ЛЭП и лесными дорогами",
-          "Спутниковые снимки при приближении ниже 200 метров",
-          "Векторный слой и высоты для ориентирования на скорости"
+          "Детальная топография 2005–2010 гг. с просеками, ЛЭП и лесными дорогами",
+          "Спутниковые снимки высокого разрешения при приближении ниже 200 метров",
+          "Векторный слой и высоты для уверенного ориентирования на высокой скорости"
         ],
         devices: "Montana 600–750, GPSMAP 276Cx, GPSMAP 66/67, часы Garmin",
         priceRemote: "от 1 700 ₽",
-        priceSd: "от 2 700 ₽ (с картой памяти 32 ГБ)"
+        priceSd: "от 2 700 ₽ (с моей картой памяти 32 ГБ)"
       }
     ];
 
-    const mediaList = [
-      { src: "foto1.jpg", text: "Пример 1: Топокарта с квартальной сеткой" },
-      { src: "foto2.jpg", text: "Пример 2: Спутниковый снимок ниже 200 м с вектором и высотами" }
+    const EXAMPLES_MEDIA = [
+      {
+        type: "photo",
+        src: "foto1.jpg",
+        caption: "Пример 1: Топографическая карта с квартальной сеткой и номерами кварталов"
+      },
+      {
+        type: "photo",
+        src: "foto2.jpg",
+        caption: "Пример 2: Переход в спутниковые снимки ниже 200 м с векторным слоем и высотами"
+      }
     ];
 
-    let curCat = "all";
-    let selected = null;
+    let activeCat = "all";
+    let currentItem = null;
 
-    function drawCards() {
-      const list = items.map((x, i) => ({ ...x, i })).filter(x => curCat === "all" || x.cat === curCat);
-      document.getElementById("grid").innerHTML = list.map(m => `
+    function render() {
+      const filtered = MAPS.map((m, idx) => ({ ...m, idx })).filter(m => activeCat === "all" || m.cat === activeCat);
+      document.getElementById("grid").innerHTML = filtered.map(m => `
         <div class="card">
           <div>
             <span class="tag">${m.catLabel}</span>
@@ -522,41 +506,45 @@
               </div>
               <a class="card-video-link" href="${m.videoDirectUrl}" target="_blank">Открыть видеообзор на RUTUBE ↗</a>
             </div>` : ""}
-            <ul class="layers-list">${m.layers.map(l => `<li>${l}</li>`).join("")}</ul>
+            <ul class="layers-list">
+              ${m.layers.map(l => `<li>${l}</li>`).join("")}
+            </ul>
             <div class="devices"><strong>Совместимость:</strong> ${m.devices}</div>
           </div>
           <div>
             <div class="price-block">
               <div class="price-row">
-                <span>На вашу карту / в часы:</span>
+                <span>На вашу карту памяти / в часы:</span>
                 <span class="price-val">${m.priceRemote}</span>
               </div>
               ${m.priceSd ? `
               <div class="price-row">
-                <span>С моей картой 32 ГБ (Авито):</span>
+                <span>С моей картой памяти 32 ГБ (Авито):</span>
                 <span class="price-val">${m.priceSd}</span>
               </div>` : ""}
             </div>
-            <button class="btn" onclick="openModal(${m.i})">Выбрать</button>
+            <button class="btn" onclick="openModal(${m.idx})">Выбрать</button>
           </div>
         </div>
       `).join("");
     }
 
-    function drawPhotos() {
-      const box = document.getElementById("mediaGrid");
-      mediaList.forEach(p => {
-        const el = document.createElement("div");
-        el.className = "media-item";
-        el.style.display = "none";
-        el.innerHTML = `
-          <img src="${p.src}" alt="${p.text}"
-               onload="this.parentElement.style.display='block'; document.getElementById('examplesSection').style.display='block';"
-               onerror="this.parentElement.remove();"
-               onclick="openLightbox('${p.src}')" />
-          <div class="media-caption">${p.text}</div>
-        `;
-        box.appendChild(el);
+    function renderMedia() {
+      const grid = document.getElementById("mediaGrid");
+      EXAMPLES_MEDIA.forEach(item => {
+        if (item.type === "photo" && item.src) {
+          const div = document.createElement("div");
+          div.className = "media-item";
+          div.style.display = "none";
+          div.innerHTML = `
+            <img src="${item.src}" alt="${item.caption}"
+                 onload="this.parentElement.style.display='block'; document.getElementById('examplesSection').style.display='block';"
+                 onerror="this.parentElement.remove();"
+                 onclick="openLightbox('${item.src}')" />
+            <div class="media-caption">${item.caption}</div>
+          `;
+          grid.appendChild(div);
+        }
       });
     }
 
@@ -565,34 +553,26 @@
       document.getElementById("lightbox").style.display = "flex";
     }
 
-    document.querySelectorAll(".tab-btn").forEach(b => {
-      b.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
-        b.classList.add("active");
-        curCat = b.dataset.cat;
-        drawCards();
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        render();
       });
     });
 
-    function openModal(i) {
-      selected = items[i];
-      document.getElementById("mTitle").textContent = selected.title;
-      document.getElementById("optRemoteLabel").textContent = `Удалённая установка на вашу карту — ${selected.priceRemote}`;
+    function openModal(idx) {
+      currentItem = MAPS[idx];
+      document.getElementById("mTitle").textContent = currentItem.title;
+      document.getElementById("optRemoteLabel").textContent = `Удалённая установка на вашу карту памяти — ${currentItem.priceRemote}`;
 
-      const sdBox = document.getElementById("optSdWrap");
-      if (selected.priceSd) {
-        sdBox.style.display = "flex";
-        document.getElementById("optSdLabel").textContent = `С моей картой 32 ГБ (Авито Доставка) — ${selected.priceSd}`;
+      const sdWrap = document.getElementById("optSdWrap");
+      if (currentItem.priceSd) {
+        sdWrap.style.display = "flex";
+        document.getElementById("optSdLabel").textContent = `С моей картой памяти 32 ГБ (Авито Доставка) — ${currentItem.priceSd}`;
       } else {
-        sdBox.style.display = "none";
-      }
-
-      const btnA = document.getElementById("avitoLink");
-      if (selected.avito) {
-        btnA.href = selected.avito;
-        btnA.style.display = "block";
-      } else {
-        btnA.style.display = "none";
+        sdWrap.style.display = "none";
       }
 
       document.querySelector('input[name="delType"][value="remote"]').checked = true;
@@ -601,16 +581,20 @@
     }
 
     function updateOrderMsg() {
-      if (!selected) return;
-      const mode = document.querySelector('input[name="delType"]:checked').value;
-      const info = (mode === "sd" && selected.priceSd)
-        ? `на вашей карте памяти 32 ГБ Авито Доставкой (${selected.priceSd})`
-        : `удалённая установка на мою карту памяти / в прибор (${selected.priceRemote})`;
+      if (!currentItem) return;
+      const delType = document.querySelector('input[name="delType"]:checked').value;
+      const variantText = (delType === "sd" && currentItem.priceSd)
+        ? `на вашей карте памяти 32 ГБ Авито Доставкой (${currentItem.priceSd})`
+        : `удалённая установка на мою карту памяти / в прибор (${currentItem.priceRemote})`;
 
-      const txt = `Здравствуйте! Интересует карта для Garmin:\n«${selected.title}»\nВариант: ${info}.\nРегион и модель прибора: `;
-      document.getElementById("orderText").value = txt;
-      document.getElementById("tgLink").href = `tg://resolve?domain=${tgUser}&text=${encodeURIComponent(txt)}`;
-      document.getElementById("waLink").href = `https://wa.me{waPhone}?text=${encodeURIComponent(txt)}`;
+      const msg = `Здравствуйте! Интересует карта для Garmin:
+«${currentItem.title}»
+Вариант: ${variantText}.
+Регион и модель прибора: `;
+      document.getElementById("orderText").value = msg;
+      document.getElementById("tgLink").href = `tg://resolve?domain=${MY_TELEGRAM}&text=${encodeURIComponent(msg)}`;
+            document.getElementById("waLink").href = "https:" + S + S + "https://whatsapp.com" + S + "send?phone=" + waPhone + "&text=" + encodeURIComponent(txt);
+
     }
 
     function closeModal() {
@@ -618,9 +602,9 @@
     }
 
     function copyOrder() {
-      const area = document.getElementById("orderText");
-      area.select();
-      navigator.clipboard.writeText(area.value).then(() => {
+      const box = document.getElementById("orderText");
+      box.select();
+      navigator.clipboard.writeText(box.value).then(() => {
         alert("Текст заказа скопирован! Вставьте его в чат Авито.");
       }).catch(() => {
         document.execCommand("copy");
@@ -628,8 +612,8 @@
       });
     }
 
-    drawCards();
-    drawPhotos();
+    render();
+    renderMedia();
   </script>
 </body>
 </html>
