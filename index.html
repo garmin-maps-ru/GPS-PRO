@@ -388,19 +388,19 @@
     <img id="lightboxImg" src="" alt="Увеличенный пример карты" />
   </div>
   <script>
-    const MY_TELEGRAM = "MamayGubastuy";
-    const MY_WHATSAPP = "79895922829";
-    const AVITO_6_LAYERS = "https://avito.ru";
-    const AVITO_4_LAYERS = "https://avito.ru";
+    const tgUser = "MamayGubastuy";
+    const waPhone = "79895922829";
+    const link6 = "https://avito.ru";
+    const link4 = "https://avito.ru";
 
-    const MAPS = [
+    const items = [
       {
         cat: "hunting",
         catLabel: "Охота и лес • 6 слоёв",
         title: "Сборка 6 слоёв (Топо + Кварталы + Спутник + Охотугодья + Вектор + Высоты)",
         videoEmbed: "https://rutube.ru",
         videoDirectUrl: "https://rutube.ru",
-        avitoUrl: AVITO_6_LAYERS,
+        avito: link6,
         layers: [
           "Топо 2005–2010 гг. с наложением квартальной сетки и номерами кварталов",
           "Спутниковые снимки при масштабе ниже 200 метров",
@@ -415,7 +415,7 @@
         cat: "tourism",
         catLabel: "Туризм • 3–4 слоя",
         title: "Сборка 3–4 слоя (Топо + Спутник + Вектор + Высоты)",
-        avitoUrl: AVITO_4_LAYERS,
+        avito: link4,
         layers: [
           "Детальная топокарта 2005–2010 гг. для леса и гор",
           "Спутниковые снимки при приближении ниже 200 метров",
@@ -456,6 +456,7 @@
         cat: "watches",
         catLabel: "Для часов Garmin • 500–2 700 ₽",
         title: "Карты для часов Garmin (Fenix / Epix / Forerunner / Tactix)",
+        avito: link6,
         layers: [
           "Цена зависит от выбранного количества слоёв",
           "Базовая топокарта всей РФ — 500 ₽",
@@ -482,7 +483,7 @@
         cat: "active",
         catLabel: "Активный отдых • 3–4 слоя",
         title: "Сборка 3–4 слоя для снегоходов, квадроциклов и экспедиций",
-        avitoUrl: AVITO_4_LAYERS,
+        avito: link4,
         layers: [
           "Топография 2005–2010 гг. с просеками, ЛЭП и лесными дорогами",
           "Спутниковые снимки при приближении ниже 200 метров",
@@ -494,17 +495,17 @@
       }
     ];
 
-    const EXAMPLES_MEDIA = [
-      { type: "photo", src: "foto1.jpg", caption: "Пример 1: Топокарта с квартальной сеткой" },
-      { type: "photo", src: "foto2.jpg", caption: "Пример 2: Спутниковый снимок ниже 200 м с вектором и высотами" }
+    const mediaList = [
+      { src: "foto1.jpg", text: "Пример 1: Топокарта с квартальной сеткой" },
+      { src: "foto2.jpg", text: "Пример 2: Спутниковый снимок ниже 200 м с вектором и высотами" }
     ];
 
-    let activeCat = "all";
-    let currentItem = null;
+    let curCat = "all";
+    let selected = null;
 
-    function render() {
-      const filtered = MAPS.map((m, idx) => ({ ...m, idx })).filter(m => activeCat === "all" || m.cat === activeCat);
-      document.getElementById("grid").innerHTML = filtered.map(m => `
+    function drawCards() {
+      const list = items.map((x, i) => ({ ...x, i })).filter(x => curCat === "all" || x.cat === curCat);
+      document.getElementById("grid").innerHTML = list.map(m => `
         <div class="card">
           <div>
             <span class="tag">${m.catLabel}</span>
@@ -531,28 +532,26 @@
                 <span class="price-val">${m.priceSd}</span>
               </div>` : ""}
             </div>
-            <button class="btn" onclick="openModal(${m.idx})">Выбрать</button>
+            <button class="btn" onclick="openModal(${m.i})">Выбрать</button>
           </div>
         </div>
       `).join("");
     }
 
-    function renderMedia() {
-      const grid = document.getElementById("mediaGrid");
-      EXAMPLES_MEDIA.forEach(item => {
-        if (item.type === "photo" && item.src) {
-          const div = document.createElement("div");
-          div.className = "media-item";
-          div.style.display = "none";
-          div.innerHTML = `
-            <img src="${item.src}" alt="${item.caption}"
-                 onload="this.parentElement.style.display='block'; document.getElementById('examplesSection').style.display='block';"
-                 onerror="this.parentElement.remove();"
-                 onclick="openLightbox('${item.src}')" />
-            <div class="media-caption">${item.caption}</div>
-          `;
-          grid.appendChild(div);
-        }
+    function drawPhotos() {
+      const box = document.getElementById("mediaGrid");
+      mediaList.forEach(p => {
+        const el = document.createElement("div");
+        el.className = "media-item";
+        el.style.display = "none";
+        el.innerHTML = `
+          <img src="${p.src}" alt="${p.text}"
+               onload="this.parentElement.style.display='block'; document.getElementById('examplesSection').style.display='block';"
+               onerror="this.parentElement.remove();"
+               onclick="openLightbox('${p.src}')" />
+          <div class="media-caption">${p.text}</div>
+        `;
+        box.appendChild(el);
       });
     }
 
@@ -561,34 +560,34 @@
       document.getElementById("lightbox").style.display = "flex";
     }
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCat = btn.dataset.cat;
-        render();
+    document.querySelectorAll(".tab-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        curCat = b.dataset.cat;
+        drawCards();
       });
     });
 
-    function openModal(idx) {
-      currentItem = MAPS[idx];
-      document.getElementById("mTitle").textContent = currentItem.title;
-      document.getElementById("optRemoteLabel").textContent = `Удалённая установка на вашу карту — ${currentItem.priceRemote}`;
+    function openModal(i) {
+      selected = items[i];
+      document.getElementById("mTitle").textContent = selected.title;
+      document.getElementById("optRemoteLabel").textContent = `Удалённая установка на вашу карту — ${selected.priceRemote}`;
 
-      const sdWrap = document.getElementById("optSdWrap");
-      if (currentItem.priceSd) {
-        sdWrap.style.display = "flex";
-        document.getElementById("optSdLabel").textContent = `С моей картой 32 ГБ (Авито Доставка) — ${currentItem.priceSd}`;
+      const sdBox = document.getElementById("optSdWrap");
+      if (selected.priceSd) {
+        sdBox.style.display = "flex";
+        document.getElementById("optSdLabel").textContent = `С моей картой 32 ГБ (Авито Доставка) — ${selected.priceSd}`;
       } else {
-        sdWrap.style.display = "none";
+        sdBox.style.display = "none";
       }
 
-      const avitoBtn = document.getElementById("avitoLink");
-      if (currentItem.avitoUrl) {
-        avitoBtn.href = currentItem.avitoUrl;
-        avitoBtn.style.display = "block";
+      const btnA = document.getElementById("avitoLink");
+      if (selected.avito) {
+        btnA.href = selected.avito;
+        btnA.style.display = "block";
       } else {
-        avitoBtn.style.display = "none";
+        btnA.style.display = "none";
       }
 
       document.querySelector('input[name="delType"][value="remote"]').checked = true;
@@ -597,16 +596,16 @@
     }
 
     function updateOrderMsg() {
-      if (!currentItem) return;
-      const delType = document.querySelector('input[name="delType"]:checked').value;
-      const variantText = (delType === "sd" && currentItem.priceSd)
-        ? `на вашей карте памяти 32 ГБ Авито Доставкой (${currentItem.priceSd})`
-        : `удалённая установка на мою карту памяти / в прибор (${currentItem.priceRemote})`;
+      if (!selected) return;
+      const mode = document.querySelector('input[name="delType"]:checked').value;
+      const info = (mode === "sd" && selected.priceSd)
+        ? `на вашей карте памяти 32 ГБ Авито Доставкой (${selected.priceSd})`
+        : `удалённая установка на мою карту памяти / в прибор (${selected.priceRemote})`;
 
-      const msg = `Здравствуйте! Интересует карта для Garmin:\n«${currentItem.title}»\nВариант: ${variantText}.\nРегион и модель прибора: `;
-      document.getElementById("orderText").value = msg;
-      document.getElementById("tgLink").href = `tg://resolve?domain=${MY_TELEGRAM}&text=${encodeURIComponent(msg)}`;
-      document.getElementById("waLink").href = `https://wa.me{MY_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      const txt = `Здравствуйте! Интересует карта для Garmin:\n«${selected.title}»\nВариант: ${info}.\nРегион и модель прибора: `;
+      document.getElementById("orderText").value = txt;
+      document.getElementById("tgLink").href = `tg://resolve?domain=${tgUser}&text=${encodeURIComponent(txt)}`;
+      document.getElementById("waLink").href = `https://wa.me{waPhone}?text=${encodeURIComponent(txt)}`;
     }
 
     function closeModal() {
@@ -614,9 +613,9 @@
     }
 
     function copyOrder() {
-      const box = document.getElementById("orderText");
-      box.select();
-      navigator.clipboard.writeText(box.value).then(() => {
+      const area = document.getElementById("orderText");
+      area.select();
+      navigator.clipboard.writeText(area.value).then(() => {
         alert("Текст заказа скопирован! Вставьте его в чат Авито.");
       }).catch(() => {
         document.execCommand("copy");
@@ -624,8 +623,8 @@
       });
     }
 
-    render();
-    renderMedia();
+    drawCards();
+    drawPhotos();
   </script>
 </body>
 </html>
