@@ -593,7 +593,8 @@
 Регион и модель прибора: `;
       document.getElementById("orderText").value = msg;
       document.getElementById("tgLink").href = `tg://resolve?domain=${MY_TELEGRAM}&text=${encodeURIComponent(msg)}`;
-                  document.getElementById("waLink").href = "https:" + S + S + "https://whatsapp.com" + S + "send?phone=" + waPhone + "&text=" + encodeURIComponent(txt);
+                        document.getElementById("waLink").href = "https:" + S + S + "api." + "whatsapp.com" + S + "send?phone=" + waPhone + "&text=" + encodeURIComponent(txt);
+
 
 
     }
