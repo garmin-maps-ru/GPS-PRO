@@ -562,17 +562,31 @@
       });
     });
 
-    function openModal(idx) {
-      currentItem = MAPS[idx];
-      document.getElementById("mTitle").textContent = currentItem.title;
-      document.getElementById("optRemoteLabel").textContent = `Удалённая установка на вашу карту памяти — ${currentItem.priceRemote}`;
+    f    function openModal(idx) {
+      const list = typeof MAPS !== "undefined" ? MAPS : items;
+      const item = list[idx];
+      window._curMap = item;
+
+      document.getElementById("mTitle").textContent = item.title;
+      document.getElementById("optRemoteLabel").textContent = `Удалённая установка на вашу карту памяти — ${item.priceRemote}`;
 
       const sdWrap = document.getElementById("optSdWrap");
-      if (currentItem.priceSd) {
+      if (item.priceSd) {
         sdWrap.style.display = "flex";
-        document.getElementById("optSdLabel").textContent = `С моей картой памяти 32 ГБ (Авито Доставка) — ${currentItem.priceSd}`;
+        document.getElementById("optSdLabel").textContent = `С моей картой памяти 32 ГБ (Авито Доставка) — ${item.priceSd}`;
       } else {
         sdWrap.style.display = "none";
+      }
+
+      const avitoBtn = document.getElementById("avitoLink");
+      const urlA = item.avitoUrl || item.avito;
+      if (avitoBtn) {
+        if (urlA) {
+          avitoBtn.href = urlA;
+          avitoBtn.style.display = "block";
+        } else {
+          avitoBtn.style.display = "none";
+        }
       }
 
       document.querySelector('input[name="delType"][value="remote"]').checked = true;
@@ -580,22 +594,25 @@
       document.getElementById("modalBg").style.display = "flex";
     }
 
-        function updateOrderMsg() {
-      if (!selected) return;
-      const mode = document.querySelector('input[name="delType"]:checked').value;
-      const info = (mode === "sd" && selected.priceSd)
-        ? `на вашей карте памяти 32 ГБ Авито Доставкой (${selected.priceSd})`
-        : `удалённая установка на мою карту памяти / в прибор (${selected.priceRemote})`;
+    function updateOrderMsg() {
+      const item = window._curMap;
+      if (!item) return;
 
-      const txt = `Здравствуйте! Интересует карта для Garmin:\n«${selected.title}»\nВариант: ${info}.\nРегион и модель прибора: `;
+      const mode = document.querySelector('input[name="delType"]:checked').value;
+      const info = (mode === "sd" && item.priceSd)
+        ? `на вашей карте памяти 32 ГБ Авито Доставкой (${item.priceSd})`
+        : `удалённая установка на мою карту памяти / в прибор (${item.priceRemote})`;
+
+      const txt = `Здравствуйте! Интересует карта для Garmin:\n«${item.title}»\nВариант: ${info}.\nРегион и модель прибора: `;
       document.getElementById("orderText").value = txt;
 
       const slash = String.fromCharCode(47);
       const waHost = ["api", "whatsapp", "com"].join(".");
-      document.getElementById("tgLink").href = `tg://resolve?domain=${tgUser}&text=${encodeURIComponent(txt)}`;
-      document.getElementById("waLink").href = "https:" + slash + slash + waHost + slash + "send?phone=" + waPhone + "&text=" + encodeURIComponent(txt);
-    }
+      const tg = typeof MY_TELEGRAM !== "undefined" ? MY_TELEGRAM : "MamayGubastuy";
+      const wa = typeof MY_WHATSAPP !== "undefined" ? MY_WHATSAPP : "79895922829";
 
+      document.getElementById("tgLink").href = `tg://resolve?domain=${tg}&text=${encodeURIComponent(txt)}`;
+      document.getElementById("waLink").href = "https:" + slash + slash + waHost + slash + "send?phone=" + wa + "&text=" + encodeURIComponent(txt);
     }
 
     function closeModal() {
@@ -613,8 +630,9 @@
       });
     }
 
-    render();
-    renderMedia();
+    if (typeof render === "function") render(); else drawCards();
+    if (typeof renderMedia === "function") renderMedia(); else drawPhotos();
   </script>
 </body>
 </html>
+
