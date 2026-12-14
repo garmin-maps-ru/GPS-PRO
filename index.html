@@ -388,19 +388,23 @@
     <img id="lightboxImg" src="" alt="Увеличенный пример карты" />
   </div>
   <script>
-        const tgUser = "MamayGubastuy";
+            const S = String.fromCharCode(47);
+    const tgUser = "MamayGubastuy";
     const waPhone = "79895922829";
-    const link6 = "https://avito.ru";
-    const link4 = "https://avito.ru";
+    const avitoBase = "https:" + S + S + "www.avito.ru" + S + "moskva" + S + "ohota_i_rybalka" + S;
+    const link6 = avitoBase + "karty_garmin6_sloev_raznyh_oblastey_8230417702";
+    const link4 = avitoBase + "karty_dlya_ustroystv_garmin_4_sloyakarta_pamyati_7622298670";
+    const rtId = "c976b3d5faa480c5b1913e9b3418333d" + S;
 
     const items = [
       {
         cat: "hunting",
         catLabel: "Охота и лес • 6 слоёв",
         title: "Сборка 6 слоёв (Топо + Кварталы + Спутник + Охотугодья + Вектор + Высоты)",
-        videoEmbed: "https://rutube.ru",
-        videoDirectUrl: "https://rutube.ru",
+        videoEmbed: "https:" + S + S + "rutube.ru" + S + "play" + S + "embed" + S + rtId,
+        videoDirectUrl: "https:" + S + S + "rutube.ru" + S + "shorts" + S + rtId,
         avito: link6,
+
 
         layers: [
           "Топо 2005–2010 гг. с наложением квартальной сетки и номерами кварталов",
